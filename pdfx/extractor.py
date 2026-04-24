@@ -34,8 +34,7 @@ def extract_arxiv(text):
 
 
 def extract_doi(text):
-    res = set(re.findall(DOI_REGEX, text, re.IGNORECASE))
-    return set([r.strip(".") for r in res])
+    pass
 
 
 if __name__ == "__main__":

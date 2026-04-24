@@ -46,45 +46,15 @@ class XmpParser(object):
     @property
     def meta(self):
         """ A dictionary of all the parsed metadata. """
-        meta = defaultdict(dict)
-        for desc in self.rdftree.findall(RDF_NS + "Description"):
-            for (
-                el
-            ) in (
-                desc.iter()
-            ):  # getchildren() is deprecated since python 2.7 and 3.2, fixed it
-                ns, tag = self._parse_tag(el)
-                value = self._parse_value(el)
-                meta[ns][tag] = value
-        return dict(meta)
+        pass
 
     def _parse_tag(self, el):
         """ Extract the namespace and tag from an element. """
-        ns = None
-        tag = el.tag
-        if tag[0] == "{":
-            ns, tag = tag[1:].split("}", 1)
-            if ns in NS_MAP:
-                ns = NS_MAP[ns]
-        return ns, tag
+        pass
 
     def _parse_value(self, el):  # noqa: C901
         """ Extract the metadata value from an element. """
-        if el.find(RDF_NS + "Bag") is not None:
-            value = []
-            for li in el.findall(RDF_NS + "Bag/" + RDF_NS + "li"):
-                value.append(li.text)
-        elif el.find(RDF_NS + "Seq") is not None:
-            value = []
-            for li in el.findall(RDF_NS + "Seq/" + RDF_NS + "li"):
-                value.append(li.text)
-        elif el.find(RDF_NS + "Alt") is not None:
-            value = {}
-            for li in el.findall(RDF_NS + "Alt/" + RDF_NS + "li"):
-                value[li.get(XML_NS + "lang")] = li.text
-        else:
-            value = el.text
-        return value
+        pass
 
 
 def xmp_to_dict(xmp):

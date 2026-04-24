@@ -63,14 +63,7 @@ def check_refs(refs, verbose=True, max_threads=MAX_THREADS_DEFAULT):
     codes = defaultdict(list)
 
     def check_url(ref):
-        url = ref.ref
-        status_code = str(get_status_code(url))
-        codes[status_code].append(ref)
-        if verbose:
-            if status_code == "200":
-                colorprint(OKGREEN, "%s - %s" % (status_code, url))
-            else:
-                colorprint(FAIL, "%s - %s" % (status_code, url))
+        pass
 
     # Start a threadpool and add the check-url tasks
     try:
@@ -110,29 +103,7 @@ def download_urls(
             print(s)
 
     def download_url(url):
-        try:
-            fn = url.split("/")[-1].split("?")[0]
-            fn_download = os.path.join(output_directory, fn)
-            with open(fn_download, "wb") as f:
-                request = Request(sanitize_url(url))
-                request.add_header(
-                    "User-Agent",
-                    "Mozilla/5.0 (compatible; "
-                    "MSIE 9.0; Windows NT 6.1; Trident/5.0)",
-                )
-                response = urlopen(request, context=ssl_unverified_context)
-                status_code = response.getcode()
-                if status_code == 200:
-                    f.write(urlopen(request).read())
-                    colorprint(OKGREEN, "Downloaded '%s' to '%s'" % (url, fn_download))
-                else:
-                    colorprint(FAIL, "Error downloading '%s' (%s)" % (url, status_code))
-        except HTTPError as e:
-            colorprint(FAIL, "Error downloading '%s' (%s)" % (url, e.code))
-        except URLError as e:
-            colorprint(FAIL, "Error downloading '%s' (%s)" % (url, e.reason))
-        except Exception as e:
-            colorprint(FAIL, "Error downloading '%s' (%s)" % (url, str(e)))
+        pass
 
     # Create directory
     if not os.path.exists(output_directory):

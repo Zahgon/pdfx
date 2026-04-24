@@ -25,14 +25,7 @@ class Worker(Thread):
         self.start()
 
     def run(self):
-        while True:
-            func, args, kargs = self.tasks.get()
-            try:
-                func(*args, **kargs)
-            except Exception as e:
-                print(e)
-            finally:
-                self.tasks.task_done()
+        pass
 
 
 class ThreadPool:
@@ -45,12 +38,11 @@ class ThreadPool:
 
     def add_task(self, func, *args, **kargs):
         """ Add a task to the queue """
-        self.tasks.put((func, args, kargs))
+        pass
 
     def map(self, func, args_list):
         """ Add a list of tasks to the queue """
-        for args in args_list:
-            self.add_task(func, args)
+        pass
 
     def wait_completion(self):
         """ Wait for completion of all the tasks in the queue """
@@ -64,8 +56,7 @@ if __name__ == "__main__":
     delays = [randrange(5, 10) for i in range(100)]
 
     def wait_delay(d):
-        print("sleeping for (%d)sec" % d)
-        sleep(d)
+        pass
 
     pool = ThreadPool(5)
 

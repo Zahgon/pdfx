@@ -46,30 +46,7 @@ def make_compat_str(in_str):
     Tries to guess encoding of [str/bytes] and
     return a standard unicode string
     """
-    assert isinstance(in_str, (bytes, str, unicode))
-    if not in_str:
-        return unicode()
-
-    # Chardet in Py2 works on str + bytes objects
-    if IS_PY2 and isinstance(in_str, unicode):
-        return in_str
-
-    # Chardet in Py3 works on bytes objects
-    if not IS_PY2 and not isinstance(in_str, bytes):
-        return in_str
-
-    # Detect the encoding now
-    enc = chardet.detect(in_str)
-
-    # Decode the object into a unicode object
-    out_str = in_str.decode(enc["encoding"])
-
-    # Cleanup
-    if enc["encoding"] == "UTF-16BE":
-        # Remove byte order marks (BOM)
-        if out_str.startswith("\ufeff"):
-            out_str = out_str[1:]
-    return out_str
+    pass
 
 
 class Reference(object):
@@ -136,29 +113,11 @@ class ReaderBackend(object):
 
     def metadata_key_cleanup(self, d, k):
         """ Recursively clean metadata dictionaries """
-        if isinstance(d[k], (str, unicode)):
-            d[k] = d[k].strip()
-            if not d[k]:
-                del d[k]
-        elif isinstance(d[k], (list, tuple)):
-            new_list = []
-            for item in d[k]:
-                if isinstance(item, (str, unicode)):
-                    if item.strip():
-                        new_list.append(item.strip())
-                elif item:
-                    new_list.append(item)
-            d[k] = new_list
-            if len(d[k]) == 0:
-                del d[k]
-        elif isinstance(d[k], dict):
-            for k2 in list(d[k].keys()):
-                self.metadata_key_cleanup(d[k], k2)
+        pass
 
     def metadata_cleanup(self):
         """ Clean metadata (delete all metadata fields without values) """
-        for k in list(self.metadata.keys()):
-            self.metadata_key_cleanup(self.metadata, k)
+        pass
 
     def get_text(self):
         return self.text
@@ -269,40 +228,7 @@ class PDFMinerBackend(ReaderBackend):
         Resolves PDFObjRef objects. Returns either None, a Reference object or
         a list of Reference objects.
         """
-        if isinstance(obj_ref, list):
-            return [self.resolve_PDFObjRef(item) for item in obj_ref]
-
-        # print(">", obj_ref, type(obj_ref))
-        if not isinstance(obj_ref, PDFObjRef):
-            # print("type not of PDFObjRef")
-            return None
-
-        obj_resolved = obj_ref.resolve()
-        # print("obj_resolved:", obj_resolved, type(obj_resolved))
-        if isinstance(obj_resolved, bytes):
-            obj_resolved = obj_resolved.decode("utf-8")
-
-        if isinstance(obj_resolved, (str, unicode)):
-            if IS_PY2:
-                ref = obj_resolved.decode("utf-8")
-            else:
-                ref = obj_resolved
-            return Reference(ref, self.curpage)
-
-        if isinstance(obj_resolved, list):
-            return [self.resolve_PDFObjRef(o) for o in obj_resolved]
-
-        if "URI" in obj_resolved:
-            if isinstance(obj_resolved["URI"], PDFObjRef):
-                return self.resolve_PDFObjRef(obj_resolved["URI"])
-
-        if "A" in obj_resolved:
-            if isinstance(obj_resolved["A"], PDFObjRef):
-                return self.resolve_PDFObjRef(obj_resolved["A"])
-
-            if "URI" in obj_resolved["A"]:
-                # print("->", a["A"]["URI"])
-                return Reference(obj_resolved["A"]["URI"].decode("utf-8"), self.curpage)
+        pass
 
 
 class TextBackend(ReaderBackend):
